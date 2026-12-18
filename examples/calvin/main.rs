@@ -22,7 +22,7 @@ use bullet_lib::{
     },
 };
 
-const NET_NAME: &str = "calvin1024_8b";
+const NET_NAME: &str = "calvin1024_16b";
 const READ_BUF_MB: usize = 8192;
 const READ_THREADS: usize = 8;
 const MAP_THREADS: usize = 8;
@@ -42,14 +42,14 @@ const INPUT_BUCKETS: usize = get_num_buckets(&BUCKET_LAYOUT);
 
 #[rustfmt::skip]
 const BUCKET_LAYOUT: [usize; 32] = [
-    0, 1, 2, 3,
-    4, 4, 5, 5,
-    6, 6, 6, 6,
-    6, 6, 6, 6,
-    6, 6, 6, 6,
-    7, 7, 7, 7,
-    7, 7, 7, 7,
-    7, 7, 7, 7,
+     0,  1,  2,  3,
+     4,  5,  6,  7,
+     8,  8,  9,  9,
+    10, 10, 11, 11,
+    12, 12, 13, 13,
+    12, 12, 13, 13,
+    14, 14, 15, 15,
+    14, 14, 15, 15,
 ];
 
 fn main() {
