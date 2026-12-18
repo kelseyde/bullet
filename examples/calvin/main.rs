@@ -35,7 +35,6 @@ const SUPERBATCHES_STAGE1: usize = 800;
 const SUPERBATCHES_STAGE2: usize = 200;
 const SCALE: f32 = 400.0;
 
-// Calvin's network: (768x8hm -> 1024)x2 -> 1, with SCReLU.
 const HL_SIZE: usize = 1024;
 const QA: i16 = 255;
 const QB: i16 = 64;
