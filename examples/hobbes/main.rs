@@ -154,8 +154,10 @@ fn main() {
         SavedFormat::id("l3/b").round().quantise::<i32>(i32::from(Q).pow(4)),
     ];
 
-    let reader_1 = ViriBinpackLoader::new(DATA_PATH_1, READ_BUF_MB, READ_THREADS, ViriFilter::Custom(filter::should_keep));
-    let reader_2 = ViriBinpackLoader::new(DATA_PATH_2, READ_BUF_MB, READ_THREADS, ViriFilter::Custom(filter::should_keep));
+    let reader_1 =
+        ViriBinpackLoader::new(DATA_PATH_1, READ_BUF_MB, READ_THREADS, ViriFilter::Custom(filter::should_keep));
+    let reader_2 =
+        ViriBinpackLoader::new(DATA_PATH_2, READ_BUF_MB, READ_THREADS, ViriFilter::Custom(filter::should_keep));
 
     let params = (&inputs, &pp, psqt, output_buckets);
 
@@ -184,7 +186,7 @@ fn main() {
                 }
             },
         )
-            .unwrap();
+        .unwrap();
     };
 
     const WARMUP_SBS: usize = SUPERBATCHES_STAGE0 / 2;
@@ -197,9 +199,9 @@ fn main() {
             second: lr::LinearDecayLR { initial_lr: 5e-3, final_lr: 1e-4, final_superbatch: COOLDOWN_SBS },
             first_scheduler_final_superbatch: WARMUP_SBS,
         }
-            .boxed(),
+        .boxed(),
         inputs::make_inputs_mapper(params, wdl::ConstantWDL { value: 0.2 }),
-        &reader_1
+        &reader_1,
     );
 
     run(
@@ -207,7 +209,7 @@ fn main() {
         SUPERBATCHES_STAGE1,
         lr::LinearDecayLR { initial_lr: 1e-3, final_lr: 1e-6, final_superbatch: SUPERBATCHES_STAGE1 }.boxed(),
         inputs::make_inputs_mapper(params, wdl::LinearWDL { start: 0.2, end: 0.5 }),
-        &reader_1
+        &reader_1,
     );
 
     run(
@@ -215,7 +217,7 @@ fn main() {
         SUPERBATCHES_STAGE2,
         lr::LinearDecayLR { initial_lr: 1e-5, final_lr: 1e-7, final_superbatch: SUPERBATCHES_STAGE2 }.boxed(),
         inputs::make_inputs_mapper(params, wdl::ConstantWDL { value: 1.0 }),
-        &reader_2
+        &reader_2,
     );
 
     // evaluator.load_device_weights(optimiser.weights()).unwrap();
