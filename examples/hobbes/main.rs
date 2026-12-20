@@ -25,7 +25,7 @@ use bullet_trainer::{
     run::{DefaultDevice, TrainingSchedule, TrainingSteps, train},
 };
 
-const NET_NAME: &str = "hobbes-49";
+const NET_NAME: &str = "hobbes-50";
 const READ_BUF_MB: usize = 8192;
 const READ_THREADS: usize = 8;
 const MAP_THREADS: u8 = 8;
@@ -195,8 +195,8 @@ fn main() {
         0,
         SUPERBATCHES_STAGE0,
         lr::Sequence {
-            first: lr::LinearDecayLR { initial_lr: 1e-4, final_lr: 5e-3, final_superbatch: WARMUP_SBS },
-            second: lr::LinearDecayLR { initial_lr: 5e-3, final_lr: 1e-4, final_superbatch: COOLDOWN_SBS },
+            first: lr::CosineDecayLR { initial_lr: 1e-4, final_lr: 5e-3, final_superbatch: WARMUP_SBS },
+            second: lr::CosineDecayLR { initial_lr: 5e-3, final_lr: 1e-4, final_superbatch: COOLDOWN_SBS },
             first_scheduler_final_superbatch: WARMUP_SBS,
         }
         .boxed(),
@@ -207,7 +207,7 @@ fn main() {
     run(
         1,
         SUPERBATCHES_STAGE1,
-        lr::LinearDecayLR { initial_lr: 1e-3, final_lr: 1e-6, final_superbatch: SUPERBATCHES_STAGE1 }.boxed(),
+        lr::CosineDecayLR { initial_lr: 1e-3, final_lr: 1e-6, final_superbatch: SUPERBATCHES_STAGE1 }.boxed(),
         inputs::make_inputs_mapper(params, wdl::LinearWDL { start: 0.2, end: 0.5 }),
         &reader_1,
     );
@@ -215,7 +215,7 @@ fn main() {
     run(
         2,
         SUPERBATCHES_STAGE2,
-        lr::LinearDecayLR { initial_lr: 1e-5, final_lr: 1e-7, final_superbatch: SUPERBATCHES_STAGE2 }.boxed(),
+        lr::CosineDecayLR { initial_lr: 1e-5, final_lr: 1e-7, final_superbatch: SUPERBATCHES_STAGE2 }.boxed(),
         inputs::make_inputs_mapper(params, wdl::ConstantWDL { value: 1.0 }),
         &reader_2,
     );
