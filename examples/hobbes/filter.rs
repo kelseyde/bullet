@@ -7,20 +7,7 @@ use bullet_lib::game::formats::viriformat::{
 use rand::{Rng, rng};
 
 fn piece_count_acceptance(board: &Board) -> f64 {
-    #[rustfmt::skip]
-    const DESIRED_DISTRIBUTION: [f64; 33] = [
-        0.018411966423, 0.020641545085, 0.022727271053,
-        0.024669162740, 0.026467201733, 0.028121406444,
-        0.029631758462, 0.030998276198, 0.032220941240,
-        0.033299772000, 0.034234750067, 0.035025893853,
-        0.035673184944, 0.036176641754, 0.036536245870,
-        0.036752015705, 0.036823932846, 0.036752015705,
-        0.036536245870, 0.036176641754, 0.035673184944,
-        0.035025893853, 0.034234750067, 0.033299772000,
-        0.032220941240, 0.030998276198, 0.029631758462,
-        0.028121406444, 0.026467201733, 0.024669162740,
-        0.022727271053, 0.020641545085, 0.018411966423,
-    ];
+    const DESIRED_SHARE: f64 = 1.0 / 33.0;
 
     thread_local! {
         static PIECE_COUNT_STATS: RefCell<[u64; 33]> = const { RefCell::new([0; 33]) };
@@ -39,7 +26,7 @@ fn piece_count_acceptance(board: &Board) -> f64 {
     });
     let frequency = count as f64 / total as f64;
 
-    let acceptance = 0.5 * DESIRED_DISTRIBUTION[pc] / frequency;
+    let acceptance = 0.5 * DESIRED_SHARE / frequency;
     acceptance.clamp(0., 1.)
 }
 
@@ -99,7 +86,7 @@ fn score_acceptance(eval: i16) -> f64 {
 
 pub fn should_keep(board: &Board, mv: Move, eval: i16, wdl: f32) -> bool {
     const DEFAULT_VIRI_FILTER: Filter = Filter {
-        min_ply: 16,
+        min_ply: 10,
         min_pieces: 4,
         filter_tactical: true,
         filter_check: true,
